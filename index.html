@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <!-- =========================================================================
+         CONFIGURACIÓN BÁSICA Y METADATOS SEO
+         Define la codificación de caracteres, vista responsiva para dispositivos
+         móviles y el título corporativo de Presinve en Colombia.
+    ========================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presinve Colombia | Distribución Profesional Biodroga y Neostrata</title>
+    <meta name="description" content="Presinve: Importadores y distribuidores exclusivos en Colombia de Biodroga y Neostrata para médicos estéticos, dermatólogos y cosmetólogas.">
+
+    <!-- =========================================================================
+         TIPOGRAFÍAS GOOGLE FONTS
+         - 'Plus Jakarta Sans': Tipografía moderna, limpia y clínica para Presinve y Neostrata.
+         - 'Playfair Display': Tipografía editorial elegante para la estética de lujo de Biodroga.
+    ========================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- =========================================================================
+         FRAMEWORK CSS: TAILWIND CSS (CDN)
+         Utilizado para maquetación responsiva, espaciados, grillas y utilidades modernas.
+    ========================================================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- =========================================================================
+         ICONOGRAFÍA: LUCIDE ICONS (CDN)
+         Proporciona iconos vectoriales limpios para navegación, beneficios B2B y fichas.
+    ========================================================================== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- =========================================================================
+         CONFIGURACIÓN PERSONALIZADA DE TAILWIND
+         Define paletas de color específicas por cada marca:
+         1. Presinve: Azul corporativo profundo (#0F3D68) y azul medio (#1D63A8)
+         2. Biodroga: Verde Selva Negra (#1B3B2B), marfil cálido (#F7F5F0) y oro (#B89B5E)
+         3. Neostrata: Azul dermatológico cobalto (#00529B) y azul hielo (#EFF6FF)
+    ========================================================================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        presinve: {
+                            dark: '#0A2947',
+                            primary: '#0F3D68',
+                            accent: '#1D63A8',
+                            light: '#F0F6FC'
+                        },
+                        biodroga: {
+                            forest: '#1B3B2B',
+                            forestDark: '#12291D',
+                            cream: '#F7F5F0',
+                            sand: '#EDE9DF',
+                            gold: '#B89B5E'
+                        },
+                        neostrata: {
+                            cobalt: '#00529B',
+                            cobaltDark: '#003B70',
+                            ice: '#EFF6FF',
+                            cyan: '#0284C7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =========================================================================
+         ESTILOS CSS PERSONALIZADOS COMPLEMENTARIOS
+         Controla transiciones suaves, efectos de tarjeta, barra de navegación activa
+         y la animación del botón flotante de WhatsApp.
+    ========================================================================== -->
+    <style>
+        /* Ajuste de desplazamiento para compensar la altura del encabezado fijo (Sticky Header) */
+        html {
+            scroll-padding-top: 84px;
+        }
+
+        /* Estilo para el enlace activo en la barra de navegación superior */
+        .nav-link.active {
+            color: #0F3D68;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #1D63A8;
+            border-radius: 9999px;
+        }
+
+        /* Elevación suave en tarjetas de producto */
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Animación sutil de pulso para el botón flotante de WhatsApp */
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-float {
+            animation: pulse-whatsapp 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-presinve-primary selection:text-white">
+
+    <!-- =========================================================================
+         SECCIÓN 1: ENCABEZADO Y NAVEGACIÓN PRINCIPAL (STICKY HEADER)
+         - Mantiene acceso permanente a las secciones de Presinve, Biodroga, Neostrata
+           y el formulario B2B.
+    ========================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Oficial de Presinve -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio Presinve">
+                    <img 
+                        src="logo de presinve 2026.png" 
+                        alt="Logo de Presinve" 
+                        class="h-12 w-auto object-contain group-hover:scale-105 transition-transform"
+                    >
+                    
+                </a>
+
+                <!-- Menú de navegación para pantallas medianas y grandes (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Navegación principal">
+                    <a href="#inicio" class="nav-link active text-sm font-medium text-slate-600 hover:text-presinve-primary transition-colors">Inicio</a>
+                    <a href="#biodroga" class="nav-link text-sm font-medium text-slate-600 hover:text-biodroga-forest transition-colors flex items-center gap-2" aria-label="Biodroga">
+                        <span class="w-2 h-2 rounded-full bg-biodroga-forest"></span>
+                        <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-4 w-auto object-contain">
+                    </a>
+                    <a href="#neostrata" class="nav-link text-sm font-medium text-slate-600 hover:text-neostrata-cobalt transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-neostrata-cobalt"></span>
+                        Neostrata
+                    </a>
+                    <a href="#aliados-b2b" class="nav-link text-sm font-medium text-slate-600 hover:text-presinve-primary transition-colors">¿Por qué Presinve?</a>
+                </nav>
+
+                <!-- Botón de acción directa hacia el formulario B2B + Botón menú móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-presinve-primary hover:bg-presinve-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                        <span>Solicitar Portafolio</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Botón hamburguesa para dispositivos móviles -->
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-presinve-primary hover:bg-slate-100 focus:outline-none" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable para dispositivos móviles (oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-presinve-light hover:text-presinve-primary">Inicio</a>
+            <a href="#biodroga" class="mobile-nav-link flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-biodroga-cream hover:text-biodroga-forest" aria-label="Biodroga (Alta Cosmética Alemana)">
+                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-4 w-auto object-contain">
+                <span class="text-sm text-slate-500">(Alta Cosmética Alemana)</span>
+            </a>
+            <a href="#neostrata" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-neostrata-ice hover:text-neostrata-cobalt">Neostrata (Ciencia Dermatológica)</a>
+            <a href="#aliados-b2b" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-presinve-light hover:text-presinve-primary">¿Por qué elegir Presinve?</a>
+            <div class="pt-2">
+                <a href="#contacto" class="mobile-nav-link block w-full text-center bg-presinve-primary text-white font-semibold px-4 py-3 rounded-xl">Solicitar Información B2B</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         SECCIÓN 2: HERO PRINCIPAL DE PRESINVE (IDENTIDAD CORPORATIVA AZUL Y BLANCO)
+         Presenta la propuesta de valor como importador y distribuidor B2B en toda
+         Colombia para médicos estéticos, dermatólogos y cosmetólogas.
+    ========================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-presinve-light/70 via-white to-white overflow-hidden">
+        <!-- Elementos decorativos sutiles de fondo -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-[500px] h-[500px] rounded-full bg-presinve-accent/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-presinve-primary/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna izquierda: Mensaje corporativo B2B -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-presinve-primary/10 text-presinve-primary text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Importación y Distribución Oficial en Colombia</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight tracking-tight">
+                        Respaldo científico y alta cosmética internacional para <span class="text-presinve-primary">profesionales de la estética</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        En <strong>Presinve</strong> abastecemos a médicos estéticos, dermatólogos y cosmetólogas en <strong>toda Colombia</strong> con el portafolio profesional de <strong>Biodroga</strong> y <strong>Neostrata</strong>. Fórmulas de eficacia comprobada para protocolos en cabina y prescripción domiciliaria.
+                    </p>
+
+                    <!-- Botones de acceso directo a cada marca o contacto -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#biodroga" aria-label="Explorar Biodroga" class="inline-flex items-center justify-center gap-2.5 bg-biodroga-forest hover:bg-biodroga-forestDark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all">
+                            <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-5 w-auto object-contain brightness-0 invert">
+                            <i data-lucide="leaf" class="w-4 h-4 text-biodroga-gold shrink-0"></i>
+                        </a>
+                        <a href="#neostrata" class="inline-flex items-center justify-center gap-2 bg-neostrata-cobalt hover:bg-neostrata-cobaltDark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all">
+                            <span>Explorar Neostrata</span>
+                            <i data-lucide="flask-conical" class="w-4 h-4 text-sky-200"></i>
+                        </a>
+                        <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-presinve-primary border border-slate-200 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                            <span>Contacto B2B</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de confianza profesional -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-xl">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-presinve-primary">100%</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Productos originales importados</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-presinve-primary">Colombia</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Envíos y cobertura nacional</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-presinve-primary">B2B</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Exclusivo clínicas y especialistas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Tarjeta visual dual representando las dos marcas -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-presinve-primary/10 border border-slate-100 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-presinve-accent">Portafolio Exclusivo</span>
+                                <h2 class="text-lg font-bold text-slate-900">Dos mundos, máxima eficacia</h2>
+                            </div>
+                            <span class="p-2.5 rounded-xl bg-presinve-light text-presinve-primary">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </span>
+                        </div>
+
+                        <!-- Vista previa tarjeta Biodroga -->
+                        <a href="#biodroga" class="block group p-4 rounded-2xl bg-biodroga-cream border border-biodroga-gold/30 hover:border-biodroga-forest transition-all" aria-label="Explorar línea Biodroga">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-biodroga-gold">Baden-Baden · Alemania</span>
+                                    <div class="mt-1.5 mb-1">
+                                        <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="BIODROGA" class="h-6 w-auto object-contain">
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1">Biotecnología + Black Forest Complex para regeneración y bienestar cutáneo.</p>
+                                </div>
+                                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-biodroga-forest group-hover:translate-x-1 transition-transform shadow-sm shrink-0 ml-3">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- Vista previa tarjeta Neostrata -->
+                        <a href="#neostrata" class="block group p-4 rounded-2xl bg-neostrata-ice border border-neostrata-cobalt/20 hover:border-neostrata-cobalt transition-all">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-neostrata-cyan">Ciencia Dermatológica</span>
+                                    <h3 class="text-xl font-bold tracking-tight text-neostrata-cobalt mt-0.5">NEOSTRATA®</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Pioneros en AHA y PHA para renovación celular, firmeza y fotodaño.</p>
+                                </div>
+                                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-neostrata-cobalt group-hover:translate-x-1 transition-transform shadow-sm shrink-0 ml-3">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 3: MARCA BIODROGA
+         - Estética dedicada: Fondo marfil cálido (#F7F5F0), verde bosque profundo
+           (#1B3B2B), detalles en oro champán (#B89B5E) y logotipo oficial.
+         - Incluye los 4 productos solicitados:
+           1. Suero de Niacinamida
+           2. Firming Eye Care
+           3. Anti Age Serum
+           4. Línea Anti Age
+    ========================================================================== -->
+    <section id="biodroga" class="py-20 lg:py-28 bg-biodroga-cream border-t border-biodroga-gold/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de marca Biodroga -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-biodroga-forest/10 text-biodroga-forest text-xs font-semibold uppercase tracking-widest mb-5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-biodroga-gold"></i>
+                    <span>Alta Cosmética Biotecnológica · Selva Negra</span>
+                </span>
+                <h2 class="flex justify-center items-center">
+                    <img 
+                        src="BDI_BIODROGA-LOGO_1c_clean_pos.png" 
+                        alt="BIODROGA" 
+                        class="h-10 sm:h-12 w-auto object-contain mx-auto"
+                    >
+                </h2>
+                <div class="w-20 h-0.5 bg-biodroga-gold mx-auto my-5"></div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Nacida en Baden-Baden, Alemania, Biodroga combina ingredientes biotecnológicos de última generación con el exclusivo <strong>Black Forest Complex</strong> (saúco, helecho y musgo). Una línea diseñada para potenciar protocolos en cabina cosmetológica y ofrecer resultados visibles en el cuidado domiciliario.
+                </p>
+            </div>
+
+            <!-- Grilla de 4 productos estrella de Biodroga -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+
+                <!-- PRODUCTO BIODROGA 1: Suero de Niacinamida -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-biodroga-forest/5 border border-biodroga-gold/25 flex flex-col">
+                    <div class="relative h-56 bg-biodroga-sand overflow-hidden">
+                        <img 
+                            src="niacinamide20-biodroga.jpg" 
+                            onerror="this.src='https://placehold.co/600x400/1B3B2B/F7F5F0?text=Biodroga+Niacinamide+Serum'"
+                            alt="Suero de Niacinamida Biodroga" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-biodroga-forest/90 backdrop-blur-sm text-biodroga-cream text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Equilibrante & Poros
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-3.5 w-auto object-contain">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-biodroga-gold">· MD / Institute</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-biodroga-forest mt-1.5">Suero de Niacinamida</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Concentrado equilibrante de alta tolerancia que minimiza la apariencia de poros dilatados, regula la producción sebácea y fortalece la barrera cutánea.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Unifica el tono y textura irregular</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Ideal post-higiene facial y piel mixta</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('biodroga-niacinamida')" class="flex-1 text-xs font-semibold text-biodroga-forest bg-biodroga-cream hover:bg-biodroga-sand py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha técnica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Biodroga', 'Suero de Niacinamida')" class="flex-1 text-xs font-semibold text-white bg-biodroga-forest hover:bg-biodroga-forestDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO BIODROGA 2: Firming Eye Care -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-biodroga-forest/5 border border-biodroga-gold/25 flex flex-col">
+                    <div class="relative h-56 bg-biodroga-sand overflow-hidden">
+                        <img 
+                            src="MI80009_BD_MI_Eye_care.jpg" 
+                            onerror="this.src='https://placehold.co/600x400/1B3B2B/F7F5F0?text=Biodroga+Firming+Eye+Care'"
+                            alt="Firming Eye Care Biodroga" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-biodroga-forest/90 backdrop-blur-sm text-biodroga-cream text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Contorno Periocular
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-3.5 w-auto object-contain">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-biodroga-gold">· Cuidado Específico</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-biodroga-forest mt-1.5">Firming Eye Care</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Tratamiento tensor y revitalizante formulado para la delicada zona del contorno de ojos. Atenúa líneas finas, mejora la firmeza y reduce signos de fatiga.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Péptidos reafirmantes + Black Forest</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Alisa arrugas de expresión perioculares</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('biodroga-eye')" class="flex-1 text-xs font-semibold text-biodroga-forest bg-biodroga-cream hover:bg-biodroga-sand py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha técnica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Biodroga', 'Firming Eye Care')" class="flex-1 text-xs font-semibold text-white bg-biodroga-forest hover:bg-biodroga-forestDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO BIODROGA 3: Anti Age Serum -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-biodroga-forest/5 border border-biodroga-gold/25 flex flex-col">
+                    <div class="relative h-56 bg-biodroga-sand overflow-hidden">
+                        <img 
+                            src="BI70008_BD_BI_Anti_Age_Serum_Shop_01.JPG" 
+                            onerror="this.src='https://placehold.co/600x400/1B3B2B/F7F5F0?text=Biodroga+Anti+Age+Serum'"
+                            alt="Anti Age Serum Biodroga" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-biodroga-forest/90 backdrop-blur-sm text-biodroga-cream text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Bio-Regeneración
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-3.5 w-auto object-contain">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-biodroga-gold">· Concentrado</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-biodroga-forest mt-1.5">Anti Age Serum</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Suero intensivo de acción global que estimula la síntesis natural de colágeno, redensifica la matriz dérmica y devuelve elasticidad inmediata a pieles maduras.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Efecto lifting y redensificación</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Textura sedosa de rápida absorción</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('biodroga-antiage-serum')" class="flex-1 text-xs font-semibold text-biodroga-forest bg-biodroga-cream hover:bg-biodroga-sand py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha técnica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Biodroga', 'Anti Age Serum')" class="flex-1 text-xs font-semibold text-white bg-biodroga-forest hover:bg-biodroga-forestDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO BIODROGA 4: Línea Anti Age -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-biodroga-forest/5 border border-biodroga-gold/25 flex flex-col">
+                    <div class="relative h-56 bg-biodroga-sand overflow-hidden">
+                        <img 
+                            src="ANTI-AGE-LINE.JPG" 
+                            onerror="this.src='https://placehold.co/600x400/1B3B2B/F7F5F0?text=Biodroga+Linea+Anti+Age'"
+                            alt="Línea Anti Age Biodroga" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-biodroga-gold text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Sistema Integral
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-3.5 w-auto object-contain">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-biodroga-gold">· Protocolo</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-biodroga-forest mt-1.5">Línea Anti Age</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Sistema integral de cremas 24h, tratamientos nutritivos y mascarillas reafirmantes diseñadas para combatir la flacidez, pérdida de volumen y envejecimiento cronológico.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Sinergia cabina + mantenimiento en casa</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-biodroga-forest shrink-0"></i>
+                                    <span>Fórmulas ricas en lípidos y biopéptidos</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('biodroga-linea-antiage')" class="flex-1 text-xs font-semibold text-biodroga-forest bg-biodroga-cream hover:bg-biodroga-sand py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha técnica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Biodroga', 'Línea Anti Age completa')" class="flex-1 text-xs font-semibold text-white bg-biodroga-forest hover:bg-biodroga-forestDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 4: MARCA NEOSTRATA
+         - Estética dedicada: Clínico-dermatológica de alta precisión. Fondo blanco
+           puro (#FFFFFF) con acentos azul cobalto médico (#00529B) y azul hielo
+           (#EFF6FF), tipografía geométrica moderna.
+         - Incluye los 4 productos solicitados:
+           1. Suero de Vitamina C (15% Vitamin C + PHA)
+           2. Foaming Glycolic Wash
+           3. Triple Firming Neck Cream
+           4. Tri-Therapy Lifting Serum
+    ========================================================================== -->
+    <section id="neostrata" class="py-20 lg:py-28 bg-white border-t border-slate-200 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Encabezado de marca Neostrata -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neostrata-ice text-neostrata-cobalt text-xs font-bold uppercase tracking-widest mb-4">
+                    <i data-lucide="microscope" class="w-3.5 h-3.5"></i>
+                    <span>Ciencia Dermatológica · Pioneros en AHA / PHA</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neostrata-cobalt tracking-tight">
+                    NEOSTRATA<span class="text-lg align-top font-normal">®</span>
+                </h2>
+                <div class="w-20 h-1 bg-neostrata-cobalt mx-auto my-5 rounded-full"></div>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Creada por los dermatólogos descubridores de los Alfa Hidroxiácidos (AHA), <strong>Neostrata</strong> desarrolla soluciones clínicas con respaldo científico publicado para abordar el fotoenvejecimiento, la hiperpigmentación, la flacidez y la renovación celular controlada.
+                </p>
+            </div>
+
+            <!-- Grilla de 4 productos estrella de Neostrata -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+
+                <!-- PRODUCTO NEOSTRATA 1: Suero de Vitamina C -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-neostrata-cobalt/5 border border-slate-200 hover:border-neostrata-cobalt/50 flex flex-col">
+                    <div class="relative h-56 bg-neostrata-ice overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/00529B/FFFFFF?text=Neostrata+Vitamin+C+Serum'"
+                            alt="Suero de Vitamina C Neostrata" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-neostrata-cobalt text-white text-[11px] font-bold px-3 py-1 rounded-lg">
+                            15% Vitamina C + PHA
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-neostrata-cyan">Enlighten / Antioxidante</p>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Suero de Vitamina C</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Potente concentrado antioxidante con 15% de ácido L-ascórbico puro y gluconolactona que neutraliza radicales libres, aporta luminosidad y unifica manchas solares.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Exfoliación suave con PHA sin irritar</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Protección frente al estrés oxidativo urbano</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('neostrata-vitc')" class="flex-1 text-xs font-semibold text-neostrata-cobalt bg-neostrata-ice hover:bg-sky-100 py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha clínica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Neostrata', 'Suero de Vitamina C (15% + PHA)')" class="flex-1 text-xs font-semibold text-white bg-neostrata-cobalt hover:bg-neostrata-cobaltDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO NEOSTRATA 2: Foaming Glycolic Wash -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-neostrata-cobalt/5 border border-slate-200 hover:border-neostrata-cobalt/50 flex flex-col">
+                    <div class="relative h-56 bg-neostrata-ice overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/00529B/FFFFFF?text=Foaming+Glycolic+Wash'"
+                            alt="Foaming Glycolic Wash Neostrata" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-neostrata-cobalt text-white text-[11px] font-bold px-3 py-1 rounded-lg">
+                            18% Ácido Glicólico + 2% PHA
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-neostrata-cyan">Resurface · Preparación</p>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Foaming Glycolic Wash</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Espuma limpiadora exfoliante de pH balanceado que desobstruye poros, afina el estrato córneo y prepara óptimamente la piel antes de peelings o procedimientos médicos.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Sistema anfótero que minimiza el picor</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Renovación celular diaria de alta eficacia</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('neostrata-glycolic')" class="flex-1 text-xs font-semibold text-neostrata-cobalt bg-neostrata-ice hover:bg-sky-100 py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha clínica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Neostrata', 'Foaming Glycolic Wash')" class="flex-1 text-xs font-semibold text-white bg-neostrata-cobalt hover:bg-neostrata-cobaltDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO NEOSTRATA 3: Triple Firming Neck Cream -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-neostrata-cobalt/5 border border-slate-200 hover:border-neostrata-cobalt/50 flex flex-col">
+                    <div class="relative h-56 bg-neostrata-ice overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/00529B/FFFFFF?text=Triple+Firming+Neck+Cream'"
+                            alt="Triple Firming Neck Cream Neostrata" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-neostrata-cobalt text-white text-[11px] font-bold px-3 py-1 rounded-lg">
+                            Cuello & Escote
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-neostrata-cyan">Skin Active · Remodelación</p>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Triple Firming Neck Cream</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Crema antiedad formulada específicamente para la piel fina y vulnerable del cuello y escote. Redensifica, mejora la flacidez y corrige la pigmentación moteada.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>NeoGlucosamina®, NeoCitriate® y Pro-Aminoácido</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Complemento ideal a aparatología tensora</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('neostrata-neck')" class="flex-1 text-xs font-semibold text-neostrata-cobalt bg-neostrata-ice hover:bg-sky-100 py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha clínica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Neostrata', 'Triple Firming Neck Cream')" class="flex-1 text-xs font-semibold text-white bg-neostrata-cobalt hover:bg-neostrata-cobaltDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO NEOSTRATA 4: Tri-Therapy Lifting Serum -->
+                <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md shadow-neostrata-cobalt/5 border border-slate-200 hover:border-neostrata-cobalt/50 flex flex-col">
+                    <div class="relative h-56 bg-neostrata-ice overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/00529B/FFFFFF?text=Tri-Therapy+Lifting+Serum'"
+                            alt="Tri-Therapy Lifting Serum Neostrata" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-neostrata-cyan text-white text-[11px] font-bold px-3 py-1 rounded-lg">
+                            Volumen 3D · Aminofil®
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-neostrata-cyan">Skin Active · Alta Potencia</p>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Tri-Therapy Lifting Serum</h3>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Suero voluminizador tridimensional con Aminofil®, Gluconolactona y Ácido Hialurónico de bajo peso molecular para rellenar arrugas profundas y redefinir el óvalo facial.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Potencia resultados de bioestimuladores</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neostrata-cobalt shrink-0"></i>
+                                    <span>Hidratación profunda y firmeza estructural</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+                            <button type="button" onclick="openProductModal('neostrata-tritherapy')" class="flex-1 text-xs font-semibold text-neostrata-cobalt bg-neostrata-ice hover:bg-sky-100 py-2.5 px-3 rounded-xl transition-colors">
+                                Ficha clínica
+                            </button>
+                            <button type="button" onclick="inquireProduct('Neostrata', 'Tri-Therapy Lifting Serum')" class="flex-1 text-xs font-semibold text-white bg-neostrata-cobalt hover:bg-neostrata-cobaltDark py-2.5 px-3 rounded-xl transition-colors">
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 5: PROPUESTA DE VALOR B2B (¿POR QUÉ ELEGIR PRESINVE?)
+         Retoma la identidad corporativa azul de Presinve para explicar los
+         beneficios comerciales y logísticos en Colombia.
+    ========================================================================== -->
+    <section id="aliados-b2b" class="py-20 bg-presinve-primary text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Alianza Estratégica B2B</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">¿Por qué abastecer tu clínica o cabina con Presinve?</h2>
+                <p class="text-sky-100/90 mt-4 text-base sm:text-lg">
+                    Más que un proveedor, somos el socio comercial en Colombia que garantiza autenticidad, respaldo técnico y continuidad de inventario para tu práctica profesional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Beneficio 1 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-sky-400/20 flex items-center justify-center text-sky-200 mb-4">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Importación Directa</h3>
+                    <p class="text-sm text-sky-100/80 mt-2 leading-relaxed">
+                        Trazabilidad garantizada desde origen (Alemania y EE.UU.), lotes vigentes y almacenamiento bajo estándares óptimos.
+                    </p>
+                </div>
+
+                <!-- Beneficio 2 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-sky-400/20 flex items-center justify-center text-sky-200 mb-4">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Cobertura en Todo Colombia</h3>
+                    <p class="text-sm text-sky-100/80 mt-2 leading-relaxed">
+                        Despachos seguros y oportunos a Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Eje Cafetero y todo el país.
+                    </p>
+                </div>
+
+                <!-- Beneficio 3 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-sky-400/20 flex items-center justify-center text-sky-200 mb-4">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Asesoría Especializada</h3>
+                    <p class="text-sm text-sky-100/80 mt-2 leading-relaxed">
+                        Acompañamiento sobre protocolos de cabina, combinación de activos y recomendación post-procedimiento.
+                    </p>
+                </div>
+
+                <!-- Beneficio 4 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-sky-400/20 flex items-center justify-center text-sky-200 mb-4">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Alta Rentabilidad</h3>
+                    <p class="text-sm text-sky-100/80 mt-2 leading-relaxed">
+                        Precios preferenciales para profesionales de la salud y estética, impulsando tanto el servicio en cabina como la reventa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 6: FORMULARIO DE INVESTIGACIÓN Y CONTACTO B2B
+         - Abre WhatsApp (+57 315 353 6354) automáticamente al enviar y muestra
+           confirmación en pantalla con respaldo.
+    ========================================================================== -->
+    <section id="contacto" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Columna izquierda: Información de contacto directa -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-presinve-primary/10 text-presinve-primary text-xs font-bold uppercase tracking-wider">
+                        Atención a Profesionales
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        Solicita información sobre nuestros productos
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        ¿Deseas conocer fichas técnicas completas, listas de precios para profesionales o disponibilidad de líneas de <strong>Biodroga</strong> y <strong>Neostrata</strong> en Colombia? Completa el formulario y un asesor comercial de <strong>Presinve</strong> te responderá a la brevedad.
+                    </p>
+
+                    <!-- Tarjeta de contacto directo WhatsApp -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Línea Directa WhatsApp B2B</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">Atención inmediata para médicos y cosmetólogas en todo Colombia.</p>
+                                <a href="https://wa.me/573153536354?text=Hola%20Presinve%2C%20soy%20profesional%20de%20la%20est%C3%A9tica%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20Biodroga%20y%20Neostrata." 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-bold text-sm mt-2">
+                                    <span>+57 315 353 6354</span>
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-presinve-light text-presinve-primary flex items-center justify-center shrink-0">
+                                <i data-lucide="globe" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Cobertura Logística</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">Distribución autorizada en todo el territorio colombiano.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Formulario interactivo -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/70 border border-slate-200/80">
+                        
+                        <!-- Formulario principal -->
+                        <form id="presinve-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Campo 1: Nombre (Requerido) -->
+                                <div>
+                                    <label for="nombre" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Nombre completo <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="nombre" 
+                                        name="nombre" 
+                                        required
+                                        placeholder="Ej. Dra. Laura Gómez / Cos. Sofía Ruiz"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-presinve-accent focus:border-transparent transition-all"
+                                    >
+                                    <p id="error-nombre" class="hidden text-xs text-red-600 mt-1">Por favor ingresa tu nombre.</p>
+                                </div>
+
+                                <!-- Campo 2: Empresa (Opcional) -->
+                                <div>
+                                    <label for="empresa" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Empresa / Clínica / Consultorio <span class="text-slate-400 font-normal">(Opcional)</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="empresa" 
+                                        name="empresa" 
+                                        placeholder="Nombre de tu centro estético o clínica"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-presinve-accent focus:border-transparent transition-all"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Campo 3: Teléfono Celular (Requerido) -->
+                                <div>
+                                    <label for="telefono" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Teléfono Celular <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="tel" 
+                                        id="telefono" 
+                                        name="telefono" 
+                                        required
+                                        placeholder="Ej. 315 000 0000"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-presinve-accent focus:border-transparent transition-all"
+                                    >
+                                    <p id="error-telefono" class="hidden text-xs text-red-600 mt-1">Por favor ingresa un número celular válido.</p>
+                                </div>
+
+                                <!-- Campo 4: Marca de Interés (Requerido) -->
+                                <div>
+                                    <label for="marca" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Marca de Interés <span class="text-red-500">*</span>
+                                    </label>
+                                    <select 
+                                        id="marca" 
+                                        name="marca" 
+                                        required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-presinve-accent focus:border-transparent transition-all"
+                                    >
+                                        <option value="Ambas marcas (Biodroga y Neostrata)">Ambas marcas (Biodroga y Neostrata)</option>
+                                        <option value="Biodroga">Biodroga (Alta Cosmética Alemana)</option>
+                                        <option value="Neostrata">Neostrata (Ciencia Dermatológica)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Campo 5: Mensaje (Requerido) -->
+                            <div>
+                                <label for="mensaje" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Mensaje o productos sobre los que deseas investigar <span class="text-red-500">*</span>
+                                </label>
+                                <textarea 
+                                    id="mensaje" 
+                                    name="mensaje" 
+                                    rows="4" 
+                                    required
+                                    placeholder="Cuéntanos qué líneas o productos te interesan (ej. Suero de Niacinamida, Tri-Therapy Lifting Serum, precios B2B, ciudad de envío en Colombia...)"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-presinve-accent focus:border-transparent transition-all"
+                                ></textarea>
+                                <p id="error-mensaje" class="hidden text-xs text-red-600 mt-1">Por favor escribe tu consulta o productos de interés.</p>
+                            </div>
+
+                            <!-- Botones de envío -->
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button 
+                                    type="submit" 
+                                    class="flex-1 inline-flex items-center justify-center gap-2 bg-presinve-primary hover:bg-presinve-dark text-white font-semibold py-3.5 px-6 rounded-xl shadow-md shadow-presinve-primary/20 transition-all cursor-pointer"
+                                >
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Enviar Solicitud por WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Contenedor de confirmación tras enviar el formulario (oculto inicialmente) -->
+                        <div id="form-success" class="hidden text-center py-8 space-y-5">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="check-circle" class="w-9 h-9"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">¡Solicitud lista para enviar!</h3>
+                                <p id="success-summary" class="text-sm text-slate-600 mt-2 max-w-md mx-auto"></p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                                <a id="whatsapp-direct-confirm" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>Abrir chat en WhatsApp</span>
+                                </a>
+                                <button type="button" onclick="resetContactForm()" class="w-full sm:w-auto text-sm font-semibold text-slate-600 hover:text-presinve-primary px-5 py-3 rounded-xl border border-slate-200 transition-colors">
+                                    Hacer otra consulta
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 7: PIE DE PÁGINA CORPORATIVO (FOOTER)
+    ========================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                
+                <!-- Columna 1: Marca Presinve -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img 
+                            src="LOGO PRESINVE COLORES 2RMVBG.png" 
+                            alt="Logo de Presinve" 
+                            class="h-11 w-auto object-contain"
+                        >
+                        <span class="text-xl font-bold text-white tracking-tight">BOGOTÁ COLOMBIA</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Importadores y distribuidores B2B de <strong>Biodroga</strong> y <strong>Neostrata</strong> en toda Colombia. Soluciones profesionales para clínicas estéticas, consultorios médicos y cosmetólogas.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Navegación rápida -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Secciones</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio · Presinve</a></li>
+                        <li>
+                            <a href="#biodroga" class="inline-flex items-center gap-2 hover:text-biodroga-gold transition-colors" aria-label="Biodroga (Selva Negra)">
+                                <img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-3.5 w-auto object-contain brightness-0 invert opacity-90">
+                                <span>(Selva Negra)</span>
+                            </a>
+                        </li>
+                        <li><a href="#neostrata" class="hover:text-sky-400 transition-colors">Neostrata (Ciencia Dermatológica)</a></li>
+                        <li><a href="#aliados-b2b" class="hover:text-white transition-colors">Ventajas para Profesionales</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Formulario de Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto Directo Colombia -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Contacto Comercial</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-presinve-accent shrink-0"></i>
+                            <span>Distribución Nacional · Toda Colombia</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <a href="https://wa.me/573153536354" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                WhatsApp: +57 315 353 6354
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-presinve-accent shrink-0"></i>
+                            <span>Atención exclusiva canal profesional B2B</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; <span id="current-year"></span> Presinve Colombia. Todos los derechos reservados.</p>
+                <p>Biodroga® y Neostrata® son marcas registradas de sus respectivos fabricantes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         BOTÓN FLOTANTE DE WHATSAPP (+57 315 353 6354)
+    ========================================================================== -->
+    <a 
+        href="https://wa.me/573153536354?text=Hola%20Presinve%2C%20visito%20su%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20comercial%20sobre%20Biodroga%20y%20Neostrata."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a Presinve por WhatsApp"
+        class="whatsapp-float fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-4 py-3.5 rounded-full shadow-xl transition-transform hover:scale-105"
+    >
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.473 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+        </svg>
+        <span class="hidden sm:inline text-sm">WhatsApp B2B</span>
+    </a>
+
+    <!-- =========================================================================
+         MODAL DE FICHA TÉCNICA DE PRODUCTO (INTERACTIVO)
+    ========================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all">
+            <div id="modal-header" class="px-6 py-5 bg-presinve-primary text-white flex items-center justify-between">
+                <div>
+                    <div id="modal-brand" class="text-xs font-bold uppercase tracking-widest opacity-90 flex items-center gap-2">Marca</div>
+                    <h3 id="modal-title" class="text-xl font-bold mt-1">Nombre del Producto</h3>
+                </div>
+                <button type="button" onclick="closeProductModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors" aria-label="Cerrar ventana">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Principios Activos Clave</h4>
+                    <p id="modal-actives" class="text-sm font-semibold text-slate-800 mt-1"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Indicación Profesional y Beneficios</h4>
+                    <p id="modal-description" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Protocolo Recomendado (Cabina / Hogar)</h4>
+                    <p id="modal-protocol" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                    <button id="modal-inquire-btn" type="button" class="flex-1 bg-presinve-primary hover:bg-presinve-dark text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors">
+                        Solicitar cotización de este producto
+                    </button>
+                    <button type="button" onclick="closeProductModal()" class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm transition-colors">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT: LÓGICA INTERACTIVA
+    ========================================================================== -->
+    <script>
+        const PRODUCT_DATA = {
+            'biodroga-niacinamida': {
+                brand: 'BIODROGA · Selva Negra',
+                brandKey: 'Biodroga',
+                title: 'Suero de Niacinamida',
+                themeClass: 'bg-biodroga-forest',
+                actives: 'Niacinamida (Vitamina B3 concentrada), Black Forest Complex (Saúco, Helecho y Musgo), Pantenol.',
+                description: 'Suero regulador de alta pureza diseñado para refinar la textura cutánea, minimizar poros dilatados, calmar rojeces y equilibrar la producción lipídica sin deshidratar.',
+                protocol: 'Aplicar de 2 a 3 gotas sobre piel limpia antes de la crema finalizadora en cabina o en rutina domiciliaria día y noche.'
+            },
+            'biodroga-eye': {
+                brand: 'BIODROGA · Selva Negra',
+                brandKey: 'Biodroga',
+                title: 'Firming Eye Care',
+                themeClass: 'bg-biodroga-forest',
+                actives: 'Complejo de Péptidos Tensor-Activos, Black Forest Complex, Ácido Hialurónico y Lípidos Biomiméticos.',
+                description: 'Tratamiento específico para el contorno periocular que mejora la elasticidad de la piel fina del párpado, suaviza líneas de expresión y aporta luminosidad.',
+                protocol: 'Aplicar suavemente con maniobras de drenaje orbicular al finalizar tratamientos faciales antiedad y recomendar uso diario mañana y noche.'
+            },
+            'biodroga-antiage-serum': {
+                brand: 'BIODROGA · Selva Negra',
+                brandKey: 'Biodroga',
+                title: 'Anti Age Serum',
+                themeClass: 'bg-biodroga-forest',
+                actives: 'Biopéptidos Reestructurantes, Coenzima Q10, Black Forest Complex.',
+                description: 'Concentrado bio-regenerador que estimula la síntesis de colágeno y elastina, aportando firmeza inmediata y mejorando la densidad dérmica en pieles con signos de envejecimiento.',
+                protocol: 'Ideal como principio activo base bajo mascarillas reafirmantes o aparatología no invasiva en cabina, y como suero de tratamiento diario en casa.'
+            },
+            'biodroga-linea-antiage': {
+                brand: 'BIODROGA · Selva Negra',
+                brandKey: 'Biodroga',
+                title: 'Línea Anti Age (Sistema Integral)',
+                themeClass: 'bg-biodroga-forest',
+                actives: 'Black Forest Complex, Biopéptidos, Ceramidas y Aceites Botánicos Nobles.',
+                description: 'Portafolio completo que incluye cremas 24h (textura ligera y rica), mascarillas tensoras y concentrados para abordar la pérdida de elasticidad, sequedad y arrugas profundas.',
+                protocol: 'Permite estructurar protocolos completos en cabina cosmetológica con continuidad garantizada mediante productos de apoyo domiciliario.'
+            },
+            'neostrata-vitc': {
+                brand: 'NEOSTRATA® · Ciencia Dermatológica',
+                brandKey: 'Neostrata',
+                title: 'Suero de Vitamina C (15% + PHA)',
+                themeClass: 'bg-neostrata-cobalt',
+                actives: '15% Ácido L-Ascórbico Puro, 2% Gluconolactona (PHA), Extracto de Matricaria y Ácido Ferúlico.',
+                description: 'Fórmula clínicamente probada que combina antioxidantes de alta potencia con polihidroxiácidos para iluminar la piel apagada, reducir manchas solares y proteger frente al fotodaño.',
+                protocol: 'Aplicar cada mañana sobre piel limpia y seca antes del protector solar. Excelente coadyuvante en protocolos despigmentantes médicos.'
+            },
+            'neostrata-glycolic': {
+                brand: 'NEOSTRATA® · Ciencia Dermatológica',
+                brandKey: 'Neostrata',
+                title: 'Foaming Glycolic Wash',
+                themeClass: 'bg-neostrata-cobalt',
+                actives: '18% Ácido Glicólico (AHA), 2% Ácido Lactobiónico (PHA) en sistema anfótero inteligente.',
+                description: 'Limpiador espumoso de pH balanceado que exfolia suavemente las células superficiales, descongestiona poros y mejora la penetración de activos posteriores.',
+                protocol: 'Indicado como paso preparatorio previo a peelings químicos en consultorio y como limpiador renovador nocturno para pacientes tolerantes a AHA.'
+            },
+            'neostrata-neck': {
+                brand: 'NEOSTRATA® · Ciencia Dermatológica',
+                brandKey: 'Neostrata',
+                title: 'Triple Firming Neck Cream',
+                themeClass: 'bg-neostrata-cobalt',
+                actives: 'NeoGlucosamina®, NeoCitriate®, Pro-Aminoácido y Células Madre de Manzana.',
+                description: 'Crema de triple acción diseñada exclusivamente para redensificar, reafirmar y unificar el tono de la delicada piel del cuello y escote.',
+                protocol: 'Aplicar dos veces al día con movimientos ascendentes desde el escote hacia la línea mandibular. Sinergia ideal con radiofrecuencia o ultrasonido focalizado.'
+            },
+            'neostrata-tritherapy': {
+                brand: 'NEOSTRATA® · Ciencia Dermatológica',
+                brandKey: 'Neostrata',
+                title: 'Tri-Therapy Lifting Serum',
+                themeClass: 'bg-neostrata-cobalt',
+                actives: '1.25% Aminofil®, 8% Gluconolactona (PHA) y 0.5% Ácido Hialurónico de Bajo Peso Molecular.',
+                description: 'Suero voluminizador tridimensional que refuerza la matriz extracelular, rellena arrugas profundas y mejora visiblemente la flacidez facial.',
+                protocol: 'Aplicar de 3 a 5 gotas mañana y noche. Altamente recomendado como mantenimiento domiciliario tras procedimientos con bioestimuladores o rellenos dérmicos.'
+            }
+        };
+
+        const WHATSAPP_NUMBER = '573153536354';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+            const scrollPosition = window.scrollY + 140;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        const productModal = document.getElementById('product-modal');
+        const modalHeader = document.getElementById('modal-header');
+        const modalBrand = document.getElementById('modal-brand');
+        const modalTitle = document.getElementById('modal-title');
+        const modalActives = document.getElementById('modal-actives');
+        const modalDescription = document.getElementById('modal-description');
+        const modalProtocol = document.getElementById('modal-protocol');
+        const modalInquireBtn = document.getElementById('modal-inquire-btn');
+
+        function openProductModal(productId) {
+            const product = PRODUCT_DATA[productId];
+            if (!product) return;
+
+            if (product.brandKey === 'Biodroga') {
+                modalBrand.innerHTML = `<img src="BDI_BIODROGA-LOGO_1c_clean_pos.png" alt="Biodroga" class="h-4 w-auto object-contain brightness-0 invert"> <span>· Selva Negra</span>`;
+            } else {
+                modalBrand.textContent = product.brand;
+            }
+            modalTitle.textContent = product.title;
+            modalActives.textContent = product.actives;
+            modalDescription.textContent = product.description;
+            modalProtocol.textContent = product.protocol;
+
+            modalHeader.className = `px-6 py-5 text-white flex items-center justify-between ${product.themeClass}`;
+
+            modalInquireBtn.onclick = () => {
+                closeProductModal();
+                inquireProduct(product.brandKey, product.title);
+            };
+
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeProductModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !productModal.classList.contains('hidden')) {
+                closeProductModal();
+            }
+        });
+
+        function inquireProduct(brandName, productName) {
+            const contactSection = document.getElementById('contacto');
+            const marcaSelect = document.getElementById('marca');
+            const mensajeTextarea = document.getElementById('mensaje');
+            const nombreInput = document.getElementById('nombre');
+
+            resetContactForm(false);
+
+            if (marcaSelect) {
+                marcaSelect.value = brandName;
+            }
+
+            if (mensajeTextarea) {
+                mensajeTextarea.value = `Hola Presinve, soy profesional del sector estético/médico y me gustaría recibir información comercial, ficha técnica y condiciones de distribución en Colombia para el producto: ${productName} (${brandName}).`;
+            }
+
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                if (nombreInput) nombreInput.focus();
+            }, 600);
+        }
+
+        const presinveForm = document.getElementById('presinve-form');
+        const formSuccess = document.getElementById('form-success');
+        const successSummary = document.getElementById('success-summary');
+        const whatsappDirectConfirm = document.getElementById('whatsapp-direct-confirm');
+
+        presinveForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const empresa = document.getElementById('empresa').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const marca = document.getElementById('marca').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            let isValid = true;
+
+            const errorNombre = document.getElementById('error-nombre');
+            const errorTelefono = document.getElementById('error-telefono');
+            const errorMensaje = document.getElementById('error-mensaje');
+
+            if (nombre.length < 2) {
+                errorNombre.classList.remove('hidden');
+                isValid = false;
+            } else {
+                errorNombre.classList.add('hidden');
+            }
+
+            if (telefono.length < 7) {
+                errorTelefono.classList.remove('hidden');
+                isValid = false;
+            } else {
+                errorTelefono.classList.add('hidden');
+            }
+
+            if (mensaje.length < 5) {
+                errorMensaje.classList.remove('hidden');
+                isValid = false;
+            } else {
+                errorMensaje.classList.add('hidden');
+            }
+
+            if (!isValid) return;
+
+            const empresaTexto = empresa ? `\n*Empresa / Clínica:* ${empresa}` : '';
+            const whatsappText = 
+                `Hola *Presinve Colombia*, solicito información B2B:\n\n` +
+                `*Nombre:* ${nombre}${empresaTexto}\n` +
+                `*Celular:* ${telefono}\n` +
+                `*Marca de Interés:* ${marca}\n` +
+                `*Consulta:* ${mensaje}`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`;
+
+            successSummary.textContent = `Gracias, ${nombre}. Abrimos WhatsApp con tu consulta sobre ${marca} para enviarla a nuestro equipo comercial. Si no se abrió automáticamente, usa el botón de abajo.`;
+            whatsappDirectConfirm.href = whatsappUrl;
+
+            presinveForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        function resetContactForm(clearFields = true) {
+            if (clearFields) {
+                presinveForm.reset();
+            }
+            formSuccess.classList.add('hidden');
+            presinveForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
